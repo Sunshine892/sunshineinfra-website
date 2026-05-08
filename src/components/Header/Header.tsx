@@ -1,11 +1,18 @@
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import styles from './Header.module.css';
 import logo from '../../assets/logo.png';
 
 function Header() {
+  const location = useLocation();
+
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isAboutOpen, setIsAboutOpen] = useState(false);
+  const [isProjectsOpen, setIsProjectsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+
+  const isAboutActive = location.pathname.startsWith('/about');
+  const isProjectsActive = location.pathname.startsWith('/projects');
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -16,7 +23,11 @@ function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const closeMenu = () => setIsMenuOpen(false);
+  const closeMenu = () => {
+    setIsMenuOpen(false);
+    setIsAboutOpen(false);
+    setIsProjectsOpen(false);
+  };
 
   return (
     <header className={`${styles.header} ${isScrolled ? styles.scrolled : ''}`}>
@@ -29,7 +40,13 @@ function Header() {
           <NavLink to="/">Home</NavLink>
 
           <div className={styles.dropdown}>
-            <span className={styles.dummyMenu}>About</span>
+            <span
+              className={`${styles.dummyMenu} ${
+                isAboutActive ? styles.activeMenu : ''
+              }`}
+            >
+              About
+            </span>
 
             <div className={styles.dropdownMenu}>
               <NavLink to="/about">About Us</NavLink>
@@ -41,9 +58,16 @@ function Header() {
           <NavLink to="/services">Services</NavLink>
 
           <div className={styles.dropdown}>
-            <NavLink to="/projects">Projects</NavLink>
+            <span
+              className={`${styles.dummyMenu} ${
+                isProjectsActive ? styles.activeMenu : ''
+              }`}
+            >
+              Projects
+            </span>
 
             <div className={styles.dropdownMenu}>
+              <NavLink to="/projects">All Projects</NavLink>
               <NavLink to="/projects/completed">Completed Projects</NavLink>
               <NavLink to="/projects/ongoing">Ongoing Projects</NavLink>
             </div>
@@ -72,41 +96,74 @@ function Header() {
       <div
         className={`${styles.mobileMenu} ${isMenuOpen ? styles.showMenu : ''}`}
       >
-        <Link to="/" onClick={closeMenu}>
+        <NavLink to="/" onClick={closeMenu}>
           Home
-        </Link>
+        </NavLink>
 
-        <span className={styles.mobileMenuTitle}>About</span>
-        <Link to="/about" onClick={closeMenu}>
-          About Us
-        </Link>
-        <Link to="/about/founder" onClick={closeMenu}>
-          CEO / Founder
-        </Link>
-        <Link to="/about/vision-mission" onClick={closeMenu}>
-          Vision & Mission
-        </Link>
+        <button
+          type="button"
+          className={`${styles.mobileDropdownButton} ${
+            isAboutActive ? styles.mobileActive : ''
+          }`}
+          onClick={() => setIsAboutOpen((prev) => !prev)}
+        >
+          <span>About</span>
+          <strong>{isAboutOpen ? '−' : '+'}</strong>
+        </button>
 
-        <Link to="/services" onClick={closeMenu}>
+        <div
+          className={`${styles.mobileSubmenu} ${
+            isAboutOpen ? styles.showSubmenu : ''
+          }`}
+        >
+          <NavLink to="/about" onClick={closeMenu}>
+            About Us
+          </NavLink>
+          <NavLink to="/about/founder" onClick={closeMenu}>
+            CEO / Founder
+          </NavLink>
+          <NavLink to="/about/vision-mission" onClick={closeMenu}>
+            Vision & Mission
+          </NavLink>
+        </div>
+
+        <NavLink to="/services" onClick={closeMenu}>
           Services
-        </Link>
+        </NavLink>
 
-        <Link to="/projects" onClick={closeMenu}>
-          Projects
-        </Link>
-        <Link to="/projects/completed" onClick={closeMenu}>
-          Completed Projects
-        </Link>
-        <Link to="/projects/ongoing" onClick={closeMenu}>
-          Ongoing Projects
-        </Link>
+        <button
+          type="button"
+          className={`${styles.mobileDropdownButton} ${
+            isProjectsActive ? styles.mobileActive : ''
+          }`}
+          onClick={() => setIsProjectsOpen((prev) => !prev)}
+        >
+          <span>Projects</span>
+          <strong>{isProjectsOpen ? '−' : '+'}</strong>
+        </button>
 
-        <Link to="/blog" onClick={closeMenu}>
+        <div
+          className={`${styles.mobileSubmenu} ${
+            isProjectsOpen ? styles.showSubmenu : ''
+          }`}
+        >
+          <NavLink to="/projects" onClick={closeMenu}>
+            All Projects
+          </NavLink>
+          <NavLink to="/projects/completed" onClick={closeMenu}>
+            Completed Projects
+          </NavLink>
+          <NavLink to="/projects/ongoing" onClick={closeMenu}>
+            Ongoing Projects
+          </NavLink>
+        </div>
+
+        <NavLink to="/blog" onClick={closeMenu}>
           Blog
-        </Link>
-        <Link to="/contact" onClick={closeMenu}>
+        </NavLink>
+        <NavLink to="/contact" onClick={closeMenu}>
           Contact
-        </Link>
+        </NavLink>
 
         <Link to="/contact" className={styles.mobileCta} onClick={closeMenu}>
           Get Quote
