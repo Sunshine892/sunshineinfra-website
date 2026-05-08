@@ -1,0 +1,279 @@
+.contactPage {
+  background: #ffffff;
+}
+
+.heroSection {
+  padding: 110px 0 70px;
+}
+
+.heroContent {
+  max-width: 860px;
+}
+
+.label {
+  display: inline-flex;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(13, 43, 82, 0.08);
+  color: #0d2b52;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.heroContent h1 {
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  line-height: 1.08;
+  color: #071b36;
+  margin-bottom: 26px;
+  font-weight: 800;
+}
+
+.heroContent p {
+  font-size: 1.08rem;
+  line-height: 1.9;
+  color: #5b6470;
+}
+
+.contactSection {
+  padding-bottom: 110px;
+}
+
+.contactGrid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 36px;
+}
+
+.formCard,
+.infoCard {
+  background: #ffffff;
+  border-radius: 34px;
+  padding: 42px;
+  border: 1px solid rgba(13, 43, 82, 0.08);
+  box-shadow: 0 22px 70px rgba(7, 27, 54, 0.08);
+}
+
+.formCard h2,
+.infoCard h2 {
+  font-size: 2rem;
+  color: #071b36;
+  margin-bottom: 16px;
+}
+
+.formCard p,
+.infoCard p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #5b6470;
+  margin-bottom: 28px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.inputRow {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.form input,
+.form textarea {
+  width: 100%;
+  border: 1px solid rgba(13, 43, 82, 0.12);
+  border-radius: 18px;
+  padding: 18px 20px;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+  background: #ffffff;
+}
+
+.form textarea {
+  resize: none;
+  min-height: 170px;
+}
+
+.form input:focus,
+.form textarea:focus {
+  border-color: #0d2b52;
+  box-shadow: 0 0 0 4px rgba(13, 43, 82, 0.08);
+}
+
+.submitBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 16px 30px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #071b36, #16457f);
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.submitBtn:hover {
+  transform: translateY(-4px);
+}
+
+.infoList {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.infoItem {
+  padding: 24px;
+  border-radius: 24px;
+  background: #f8fafc;
+  width: 100%;
+}
+
+.infoItem h3 {
+  font-size: 1.05rem;
+  color: #071b36;
+  margin-bottom: 10px;
+}
+
+.infoItem p,
+.infoItem a {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: #5b6470;
+  text-decoration: none;
+  display: inline-block;
+  max-width: 260px;
+  word-break: break-word;
+}
+
+.mapSection {
+  padding-bottom: 120px;
+}
+
+.mapBox {
+  overflow: hidden;
+  border-radius: 36px;
+  border: 1px solid rgba(13, 43, 82, 0.08);
+  box-shadow: 0 24px 80px rgba(7, 27, 54, 0.08);
+}
+
+.mapBox iframe {
+  width: 100%;
+  height: 520px;
+  border: none;
+}
+
+.ctaSection {
+  padding-bottom: 120px;
+}
+
+.ctaBox {
+  position: relative;
+  overflow: hidden;
+  border-radius: 38px;
+  padding: 70px;
+  background: linear-gradient(135deg, #071b36, #16457f);
+  color: #ffffff;
+}
+
+.ctaBox::before {
+  content: '';
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  right: -120px;
+  top: -120px;
+}
+
+.ctaContent {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+}
+
+.ctaContent h2 {
+  font-size: clamp(2.3rem, 5vw, 4rem);
+  line-height: 1.12;
+  margin-bottom: 22px;
+}
+
+.ctaContent p {
+  font-size: 1.06rem;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 34px;
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 30px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #071b36;
+  text-decoration: none;
+  font-weight: 800;
+}
+
+@media (max-width: 1100px) {
+  .contactGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .heroSection {
+    padding: 80px 0 60px;
+  }
+
+  .contactSection,
+  .mapSection,
+  .ctaSection {
+    padding-bottom: 90px;
+  }
+
+  .formCard,
+  .infoCard {
+    padding: 34px 24px;
+    border-radius: 28px;
+  }
+
+  .infoItem {
+    padding: 22px 20px;
+  }
+
+  .infoItem p,
+  .infoItem a {
+    max-width: 100%;
+  }
+
+  .inputRow {
+    grid-template-columns: 1fr;
+  }
+
+  .mapBox {
+    border-radius: 28px;
+  }
+
+  .mapBox iframe {
+    height: 420px;
+  }
+
+  .ctaBox {
+    padding: 42px 26px;
+    border-radius: 30px;
+  }
+}

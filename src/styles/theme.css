@@ -1,0 +1,12 @@
+:root {
+  --primary-blue: #0057a8;
+  --deep-blue: #003b73;
+  --sun-orange: #ff9800;
+  --sun-gold: #f8c52c;
+  --text-dark: #0f172a;
+  --text-light: #64748b;
+  --white: #ffffff;
+  --soft-bg: #f8fafc;
+  --border-light: #e2e8f0;
+  --shadow-soft: 0 16px 40px rgba(15, 23, 42, 0.12);
+}

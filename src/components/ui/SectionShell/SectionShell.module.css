@@ -1,0 +1,37 @@
+.section {
+  width: 100%;
+}
+
+.white {
+  background: #ffffff;
+}
+
+.soft {
+  background: #f7f9fc;
+}
+
+.dark {
+  background: linear-gradient(135deg, #071b36, #16457f);
+}
+
+.default {
+  padding: 110px 0 120px;
+}
+
+.compact {
+  padding: 80px 0;
+}
+
+.none {
+  padding: 0;
+}
+
+@media (max-width: 768px) {
+  .default {
+    padding: 80px 0 90px;
+  }
+
+  .compact {
+    padding: 64px 0;
+  }
+}

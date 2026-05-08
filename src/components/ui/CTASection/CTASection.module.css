@@ -1,0 +1,66 @@
+.ctaSection {
+  padding-bottom: 120px;
+}
+
+.ctaBox {
+  border-radius: 38px;
+  padding: 64px;
+  background: linear-gradient(135deg, #071b36, #16457f);
+  color: #ffffff;
+  overflow: hidden;
+  position: relative;
+}
+
+.ctaBox::before {
+  content: '';
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  right: -110px;
+  top: -110px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.ctaBox h2,
+.ctaBox p,
+.actions {
+  position: relative;
+  z-index: 2;
+}
+
+.ctaBox h2 {
+  max-width: 780px;
+  font-size: clamp(2.3rem, 5vw, 4rem);
+  line-height: 1.12;
+  margin-bottom: 22px;
+}
+
+.ctaBox p {
+  max-width: 760px;
+  font-size: 1.06rem;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 34px;
+}
+
+.actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .ctaSection {
+    padding-bottom: 90px;
+  }
+
+  .ctaBox {
+    padding: 42px 26px;
+    border-radius: 30px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+}
